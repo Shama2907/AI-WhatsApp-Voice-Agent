@@ -1,0 +1,61 @@
+
+function say(text,onFinish=null){
+ if(!live)return;
+
+ stopRecognition();
+ const token=++ttsToken;
+
+ addMessage('agent',text);
+ setVisual('speaking','Asha is speaking','Microsoft Zira voice');
+
+ speechSynthesis.cancel();
+
+ function speakWithZira(){
+  if(token!==ttsToken || !live)return;
+
+  const voices=speechSynthesis.getVoices();
+  const zira=voices.find(v =>
+   v.name.includes('Microsoft Zira')
+  );
+
+  const u=new SpeechSynthesisUtterance(text);
+
+  if(zira){
+   u.voice=zira;
+   u.lang=zira.lang;
+  }else{
+   u.lang=$('lang').value;
+  }
+
+  u.rate=.94;
+  u.pitch=1.08;
+  u.volume=1;
+
+  const done=()=>{
+   if(token!==ttsToken || !live)return;
+
+   if(onFinish){
+    onFinish();
+    return;
+   }
+
+   setVisual('listening','Your turn to speak','Microphone is active now');
+   startRecognition();
+   armSilence();
+  };
+
+  u.onend=done;
+  u.onerror=done;
+
+  speechSynthesis.speak(u);
+ }
+
+ if(speechSynthesis.getVoices().length){
+  speakWithZira();
+ }else{
+  speechSynthesis.onvoiceschanged=function(){
+   speechSynthesis.onvoiceschanged=null;
+   speakWithZira();
+  };
+ }
+}

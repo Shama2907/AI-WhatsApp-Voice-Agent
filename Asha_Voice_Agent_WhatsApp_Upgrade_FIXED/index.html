@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asha AI | Premium Voice & WhatsApp Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b17;--panel:#151b30;--purple:#9877ff;--pink:#ed8acb;--green:#25d366;--muted:#a2abc4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font:14px 'DM Sans',sans-serif;background:radial-gradient(ellipse at 10% 10%,#7745c744,transparent 35%),radial-gradient(ellipse at 90% 25%,#16b98225,transparent 32%),radial-gradient(ellipse at 50% 100%,#8b55e522,transparent 40%),#080b17;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(4px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+body:before{width:380px;height:380px;left:-180px;top:30%;background:#9b70ff30}
+body:after{width:450px;height:450px;right:-200px;top:10%;background:#25d36620;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.2)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pulse{50%{box-shadow:0 0 55px #a783ff99}}
+@keyframes glow{50%{box-shadow:0 0 35px #25d36688}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1600px;margin:auto;padding:22px 28px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:49px;height:49px;border-radius:16px;background:linear-gradient(135deg,#9877ff,#ed8acb);display:grid;place-items:center;font-size:25px;box-shadow:0 0 28px #9877ff66}
+.brand h2{font:800 21px Manrope;margin:0}.brand small{color:var(--muted);letter-spacing:2px;font-size:10px}
+.header-right{display:flex;align-items:center;gap:15px;color:#a9f4cf}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5af0a6;box-shadow:0 0 12px #5af0a6;margin-right:7px}
+nav{display:flex;gap:5px;background:#ffffff0c;padding:5px;border:1px solid #ffffff18;border-radius:13px}
+nav button{background:transparent;color:#aaa;padding:10px 15px;border-radius:9px}
+nav button.active{background:linear-gradient(120deg,#8064e9,#bd70c6);color:white}
+.hero{margin-bottom:20px}.eyebrow{color:#ed9bd9;letter-spacing:3px;font-size:11px;font-weight:800}
+h1{font:800 clamp(30px,4vw,44px) Manrope;letter-spacing:-1.5px;line-height:1.12;margin:8px 0}
+.hero p{color:var(--muted);margin:0}
+.view[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(390px,1.06fr);gap:18px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#1a203bed,#101629f5);border:1px solid #ffffff18;border-radius:23px;padding:22px;box-shadow:0 20px 60px #0006,inset 0 1px #ffffff0b;backdrop-filter:blur(16px);min-width:0;transition:.25s}
+.panel:hover{border-color:#a78bfa55}
+.voice-panel,.whatsapp-panel{min-height:670px}
+.panel-head,.wa-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel h2{font:800 18px Manrope;margin:0}
+.muted{color:var(--muted);font-size:12px}
+.pill{font-size:11px;color:#c7b8ff;border:1px solid #9877ff55;background:#9877ff17;border-radius:30px;padding:7px 12px;white-space:nowrap}
+.orb-area{height:195px;display:grid;place-items:center;position:relative;overflow:hidden}
+.orb-area:before,.orb-area:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #a58bff25;border-radius:50%;animation:pulse 4s infinite}
+.orb-area:after{width:245px;height:245px;animation-delay:1s}
+.orb-wrap{width:160px;height:160px;display:grid;place-items:center;position:relative}
+.ring{position:absolute;inset:0;border:1px solid #a58bff88;border-radius:50%;animation:spin 17s linear infinite}
+.ring:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#ed8acb;top:17px;left:22px;box-shadow:0 0 18px #ed8acb}
+.ring.two{inset:13px;border-style:dashed;animation-direction:reverse}
+.orb{width:112px;height:112px;border-radius:45% 55% 60% 40%;background:radial-gradient(circle at 35% 25%,white,transparent 25%),linear-gradient(145deg,#e9a6ff,#9874ff 50%,#5141ad);box-shadow:0 0 70px #9c7cffaa;animation:float 4s ease-in-out infinite,pulse 4s infinite}
+.orb-area.speaking .orb{box-shadow:0 0 100px #ed8acbcc}
+.orb-area.listening .orb{box-shadow:0 0 100px #6ee7c0cc}
+.center{text-align:center}.center h3{font:800 19px Manrope;margin:0 0 6px}.center p{color:var(--muted);font-size:12px;margin:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.field label{font-size:11px;color:var(--muted)}
+.field input,.field select,.message-input{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #ffffff20;background:#090e20;color:white;outline:none}
+.field input:focus,.field select:focus,.message-input:focus{border-color:#9877ff}
+select option{background:#141a2b}
+.btn{padding:13px 14px;border-radius:12px;font-weight:800;transition:.2s;border:0}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.primary{color:white;background:linear-gradient(110deg,#7357ed,#b65ed4,#ed72b4);background-size:200% 100%;animation:shimmer 7s linear infinite;box-shadow:0 8px 25px #9877ff55}
+#startBtn{min-height:51px}
+.secondary{background:#ffffff12;border:1px solid #ffffff20;color:white}
+.danger{background:#ff718e20;color:#ff9aac;border:1px solid #ff718e55}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.voice-note{display:flex;gap:10px;align-items:center;padding:11px;margin-top:12px;border:1px solid #ffffff16;border-radius:12px;background:linear-gradient(90deg,#9877ff18,#25d36610);color:#d4d0ef;font-size:11px;line-height:1.5}
+.voice-note i{width:8px;height:8px;background:#6ee7c0;border-radius:50%;box-shadow:0 0 12px #6ee7c0;flex:none}
+.log{height:135px;overflow:auto;background:#090e20;border:1px solid #ffffff18;border-radius:13px;padding:12px;margin-top:14px}
+.empty-chat{text-align:center;color:var(--muted);padding:42px 8px;font-size:12px}
+.bubble{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:86%;white-space:pre-wrap;line-height:1.5;font-size:12px;animation:pop .25s}
+.bubble small{display:block;font-size:9px;opacity:.7;margin-bottom:4px}
+.bubble.agent{background:#8064e933;border:1px solid #a58bff33}
+.bubble.customer{background:#ffffff13;margin-left:auto}
+.reply-row{display:flex;gap:8px;margin-top:9px}.reply-row input{flex:1;min-width:0}
+.whatsapp-panel{display:flex;flex-direction:column;background:linear-gradient(155deg,#10251f,#111b22 60%,#111529);border-color:#25d36640;padding:20px}
+.wa-top{padding-bottom:14px;border-bottom:1px solid #ffffff18}
+.wa-person{display:flex;align-items:center;gap:11px}
+.wa-avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(145deg,#2be477,#078d54);display:grid;place-items:center;font-size:23px;box-shadow:0 0 25px #25d36655}
+.wa-person h2{margin:0;font:800 18px Manrope}.wa-person small{font-size:10px;color:#9be8b8}
+.wa-online{font-size:10px;color:#a9e9c2}
+.wa-status{padding:9px 11px;background:#ffffff09;border-radius:10px;color:#b8c9c1;font-size:11px;margin:11px 0}
+.wa-number{margin-bottom:9px}
+.wa-chat{flex:1;min-height:350px;max-height:440px;overflow:auto;border-radius:15px;padding:14px;background:radial-gradient(#ffffff0c .8px,transparent .8px),linear-gradient(145deg,#0b211c,#0c191b);background-size:18px 18px,auto;border:1px solid #ffffff15;display:flex;flex-direction:column;gap:9px;position:relative}
+.wa-date{align-self:center;font-size:9px;letter-spacing:1.5px;color:#b9d4c7;background:#ffffff12;border-radius:20px;padding:6px 12px}
+.wa-welcome{margin:auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+.wa-welcome-icon{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#28df79,#07975b);display:grid;place-items:center;font-size:25px;animation:float 4s infinite;box-shadow:0 0 30px #25d36655}
+.wa-welcome strong{font:800 17px Manrope;color:#effff6}
+.wa-welcome span{color:#99b5a8;font-size:11px;line-height:1.5;max-width:330px}
+.wa-features{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:7px}
+.wa-feature{padding:11px;text-align:left;background:#ffffff09;border:1px solid #ffffff16;border-radius:12px}
+.wa-feature b{display:block;color:#dfffee;font-size:11px;margin-bottom:5px}
+.wa-feature span{font-size:10px;color:#92b4a5}
+.wa-quick{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.wa-quick button{background:#ffffff0d;border:1px solid #25d36645;color:#bff7d5;border-radius:20px;padding:7px 10px;font-size:10px}
+.wa-quick button:hover{background:#25d36622}
+.wa-bubble{position:relative;z-index:1;max-width:83%;padding:10px 13px;border-radius:13px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .25s}
+.wa-bubble.out{align-self:flex-end;background:linear-gradient(135deg,#075e4c,#08735a);color:#e8fff2;border-top-right-radius:3px}
+.wa-bubble.in{align-self:flex-start;background:#ffffff12;color:#f3fff8;border:1px solid #ffffff0d}
+.wa-bubble small{display:block;text-align:right;font-size:9px;opacity:.7;margin-top:5px}
+.wa-compose{display:flex;align-items:end;gap:9px;margin-top:11px}
+.wa-compose textarea{resize:vertical;min-height:48px;max-height:100px;flex:1}
+.wa-send{width:49px;height:49px;border-radius:15px;background:linear-gradient(135deg,#2be477,#07975b);color:#fff;font-size:22px;box-shadow:0 5px 22px #25d36655;animation:glow 3s infinite;border:0}
+.wa-note{font-size:10px;color:#91aaa0;text-align:center;line-height:1.5;margin:8px 0 0}
+.lead-panel{margin-top:19px;background:linear-gradient(120deg,#171d34ed,#10251ff0)}
+.ticket-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:15px}
+.ticket-item{padding:12px;background:#ffffff09;border:1px solid #ffffff15;border-radius:12px;min-width:0}
+.ticket-item span{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+.ticket-item strong{font-size:12px;overflow-wrap:anywhere}
+.scorebar{height:7px;border-radius:9px;background:#ffffff15;margin-top:10px;overflow:hidden}
+.scorebar div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{padding:17px;border:1px solid #ffffff18;border-radius:16px;background:#ffffff09}
+.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font:800 24px Manrope;margin-top:7px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.toolbar select{background:#11162a;color:white;border:1px solid #ffffff20;padding:10px;border-radius:10px}
+.lead-card{border:1px solid #ffffff18;border-radius:15px;padding:16px;margin:12px 0;background:#ffffff07}
+.lead-head{display:flex;justify-content:space-between;gap:10px}
+.lead-card h3{margin:0 0 5px;font:700 15px Manrope}
+.tag{font-size:10px;padding:6px 9px;border-radius:20px;background:#ffffff15}
+.tag.hot{color:#ff91a5;background:#ff718e25}.tag.warm{color:#ffc681;background:#ffb86b25}.tag.cold{color:#9dbbff;background:#6e9dff25}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.meta span{display:block;color:var(--muted);font-size:10px}.meta b{font-size:12px}
+details{border-top:1px solid #ffffff18;padding-top:10px;color:var(--muted);font-size:12px}
+.transcript{white-space:pre-wrap;padding:12px;background:#090e20;border-radius:10px;margin-top:10px;color:#ddd}
+.empty-board{text-align:center;padding:45px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#242943;border:1px solid #ffffff22;padding:12px 18px;border-radius:12px;transition:.25s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.voice-panel,.whatsapp-panel{min-height:unset}.wa-chat{min-height:350px}.ticket-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:14px}.controls{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.ticket-grid{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}.wa-features{grid-template-columns:1fr}.header-right{width:100%;justify-content:space-between}.panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h2>Asha AI</h2><small>DREAM HOMES · VOICE STUDIO</small></div></div>
+ <div class="header-right"><span><i class="dot"></i> AI SYSTEM READY</span><nav><button id="liveTab" class="active" onclick="showTab('live')">Live Studio</button><button id="dashTab" onclick="showTab('dash')">Dashboard</button></nav></div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">YOUR INTELLIGENT REAL ESTATE ASSISTANT</div>
+ <h1>Every conversation,<br>an opportunity.</h1>
+ <p>Meet Asha — your voice-powered AI assistant for customer conversations and property enquiries.</p>
+</section>
+
+<section id="liveView" class="view">
+<div class="grid">
+ <section class="panel voice-panel">
+  <div class="panel-head"><div><h2>✦ Asha Voice Assistant</h2><div class="muted">Browser microphone · AI-powered conversation</div></div><span class="pill" id="statusPill">● Ready</span></div>
+  <div class="orb-area" id="orbStage"><div class="orb-wrap"><div class="ring"></div><div class="ring two"></div><div class="orb"></div></div></div>
+  <div class="center"><h3 id="voiceTitle">Asha is ready</h3><p id="voiceHint">Start a browser voice conversation</p></div>
+  <div class="controls">
+   <div class="field"><label>Customer / session reference</label><input id="phone" placeholder="+91 number or Website visitor"></div>
+   <div class="field"><label>Conversation direction</label><select id="dir"><option value="inbound">Website enquiry</option><option value="outbound">Outbound</option></select></div>
+   <div class="field"><label>Language</label><select id="lang"><option value="en-IN">English</option><option value="ta-IN">தமிழ் (Tamil)</option><option value="hi-IN">Hindi</option></select></div>
+   <div class="field"><label>Microphone status</label><input id="micStatus" value="Waiting for call" readonly></div>
+  </div>
+  <div class="controls">
+   <button class="btn primary" id="startBtn" onclick="startCall()">✦ Start Free Browser AI Call</button>
+   <button class="btn danger" id="endBtn" onclick="endCall()" disabled>■ End Conversation</button>
+  </div>
+  <div class="voice-note"><i></i><span><b>Browser voice mode:</b> Talk using your microphone and hear Asha reply. No phone-network call is placed. AI replies use your configured backend.</span></div>
+  <button class="btn secondary" id="interruptBtn" onclick="interrupt()" disabled style="width:100%;margin-top:9px">↗ Interrupt Asha / Speak now</button>
+  <div class="log" id="log"><div class="empty-chat">Your live conversation will appear here.</div></div>
+  <div class="reply-row"><input class="message-input" id="typed" placeholder="Or type your reply here..." disabled><button class="btn primary" id="sendReply" onclick="sendTyped()" disabled>Send</button></div>
+ </section>
+
+ <section class="panel whatsapp-panel">
+  <div class="wa-top">
+   <div class="wa-person"><div class="wa-avatar">◉</div><div><h2>WhatsApp Business</h2><small>ASHA · DREAM HOMES AI</small></div></div>
+   <span class="wa-online"><i class="dot"></i> LIVE CHAT</span>
+  </div>
+  <div class="wa-status" id="waStatus">Checking WhatsApp connection...</div>
+  <div class="field wa-number"><label>Customer WhatsApp number</label><input id="waPhone" placeholder="+91 98765 43210"></div>
+  <div class="wa-chat" id="waChat">
+   <div class="wa-date">TODAY · ASHA WORKSPACE</div>
+   <div class="wa-welcome" id="waWelcome">
+    <div class="wa-welcome-icon">✦</div>
+    <strong>Your customer connection hub</strong>
+    <span>Connect with customers through WhatsApp. Start a voice session or send a quick message.</span>
+    <div class="wa-features">
+     <div class="wa-feature"><b>✧ AI Voice Assistant</b><span>Natural speech and spoken AI replies.</span></div>
+     <div class="wa-feature"><b>◉ WhatsApp Messaging</b><span>Send customer updates with Twilio.</span></div>
+     <div class="wa-feature"><b>⌂ Lead Intelligence</b><span>Capture budget and property needs.</span></div>
+     <div class="wa-feature"><b>↗ Smart Follow-ups</b><span>Keep customer conversations moving.</span></div>
+    </div>
+    <div class="wa-quick">
+     <button onclick="quickWhatsApp('Hello! This is Asha from Dream Homes. How can I help you today?')">Greeting</button>
+     <button onclick="quickWhatsApp('Would you like to explore our available properties?')">Property enquiry</button>
+     <button onclick="quickWhatsApp('May I know your preferred budget and location?')">Qualify lead</button>
+    </div>
+   </div>
+  </div>
+  <div class="wa-compose"><textarea class="message-input" id="waMessage" rows="2" placeholder="Type a WhatsApp message..."></textarea><button class="wa-send" onclick="sendWhatsApp()" title="Send WhatsApp">➤</button></div>
+  <p class="wa-note">WhatsApp messages use your connected Twilio account. Incoming replies require a public webhook.</p>
+ </section>
+</div>
+
+<section class="panel lead-panel">
+ <div class="panel-head"><div><h2>◈ Lead Intelligence</h2><div class="muted">Customer information captured by Asha</div></div><span class="tag" id="leadBadge">AWAITING DETAILS</span></div>
+ <div class="ticket-grid" id="rec">
+  <div class="ticket-item"><span>Customer name</span><strong>Not captured</strong></div>
+  <div class="ticket-item"><span>Property requirement</span><strong>Not captured</strong></div>
+  <div class="ticket-item"><span>Budget</span><strong>Not captured</strong></div>
+  <div class="ticket-item"><span>Interest</span><strong>Not captured</strong></div>
+  <div class="ticket-item"><span>Callback</span><strong>Not captured</strong></div>
+ </div>
+ <div class="muted" id="scoreLabel" style="margin-top:15px">Lead score · Not scored yet</div><div class="scorebar"><div id="scoreFill"></div></div>
+</section>
+</section>
+
+<section id="dashView" class="view" hidden>
+ <div class="toolbar"><div><div class="eyebrow">PERFORMANCE OVERVIEW</div><h2 style="font:800 25px Manrope;margin:6px 0">Conversation Dashboard</h2></div><button class="btn secondary" onclick="loadDashboard()">↻ Refresh</button></div>
+ <div class="stats" id="stats">
+  <div class="stat"><span>Total conversations</span><strong>—</strong></div><div class="stat"><span>Completed</span><strong>—</strong></div><div class="stat"><span>Hot leads</span><strong>—</strong></div><div class="stat"><span>Avg. duration</span><strong>—</strong></div>
+ </div>
+ <div class="panel"><div class="toolbar"><h2>Recent Conversations</h2><select id="filter" onchange="loadDashboard()"><option value="all">All leads</option><option value="Hot">Hot</option><option value="Warm">Warm</option><option value="Cold">Cold</option><option value="Failed">Failed</option></select></div><div id="board"><div class="empty-board">Loading conversations...</div></div></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let callId=null,live=false,recognition=null,recognitionActive=false,mediaRecorder=null,mediaStream=null,recorded=[],turnBusy=false,ttsToken=0,silenceTimer=null,silenceCount=0;
+const fields=[['name','Customer name'],['requirement','Property requirement'],['budget','Budget'],['interest','Interest level'],['callback_time','Callback time']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.detail||d.error||'Request failed '+r.status);return d}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function setVisual(mode,title,hint){$('orbStage').className='orb-area '+mode;$('voiceTitle').textContent=title;$('voiceHint').textContent=hint;$('statusPill').textContent=live?'● Connected':'● Ready';$('micStatus').value=mode==='listening'?'Listening...':mode==='speaking'?'Asha is speaking':live?'Connected':'Waiting for call'}
+function addMessage(who,text){const empty=$('log').querySelector('.empty-chat');if(empty)empty.remove();const el=document.createElement('div');el.className='bubble '+who;const label=document.createElement('small');label.textContent=who==='agent'?'ASHA · AI ASSISTANT':'CUSTOMER';el.append(label,document.createTextNode(text));$('log').appendChild(el);$('log').scrollTop=$('log').scrollHeight;addConversationBubble(who,text)}
+function renderTicket(data={},result=''){$('rec').innerHTML=fields.map(([k,l])=>{let v=data?.[k];if(k==='budget'&&v)v='₹'+Number(v).toLocaleString('en-IN');return '<div class="ticket-item"><span>'+l+'</span><strong>'+esc(v||'Not captured yet')+'</strong></div>'}).join('');const m=(result||'').match(/\((\d+)\)/),score=m?Number(m[1]):0;$('scoreFill').style.width=Math.min(100,score)+'%';$('scoreLabel').textContent=result?'Lead score · '+result:'Lead score · Not scored yet';const category=(result||'').split(' ')[0].toUpperCase();$('leadBadge').textContent=category||'AWAITING DETAILS';$('leadBadge').className='tag '+category.toLowerCase()}
+function stopRecognition(){if(recognition){try{recognition.onresult=null;recognition.onend=null;recognition.onerror=null;recognition.stop()}catch(e){}}recognition=null;recognitionActive=false}
+function startRecognition(){if(!live||turnBusy||speechSynthesis.speaking||recognitionActive)return;if(!SR){setVisual('','Voice input unavailable','Type your reply below.');return}const r=new SR();recognition=r;r.lang=$('lang').value;r.continuous=false;r.interimResults=false;r.maxAlternatives=1;recognitionActive=true;setVisual('listening','Listening to customer','Speak naturally — Asha is listening');r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript?.trim();if(t){silenceCount=0;stopRecognition();handleCustomerText(t)}};r.onerror=e=>{recognitionActive=false;if(e.error==='not-allowed')toast('Allow microphone permission in your browser.');};r.onend=()=>{recognitionActive=false;if(live&&!turnBusy&&!speechSynthesis.speaking){clearTimeout(silenceTimer);silenceTimer=setTimeout(startRecognition,500)}};try{r.start()}catch(e){recognitionActive=false;setTimeout(()=>live&&startRecognition(),500)}}
+function say(text,onFinish=null){if(!live)return;stopRecognition();const token=++ttsToken;addMessage('agent',text);setVisual('speaking','Asha is speaking','Please wait — microphone pauses to prevent echo');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$('lang').value;u.rate=.94;u.pitch=1.08;const voices=speechSynthesis.getVoices();const femaleVoice=voices.find(v=>/female|woman|zira|samantha|susan|karen|veena|heera|priya|google.*female/i.test(v.name));if(femaleVoice)u.voice=femaleVoice;const done=()=>{if(token!==ttsToken||!live)return;if(onFinish){onFinish();return}setVisual('listening','Your turn to speak','Microphone is active now');startRecognition();armSilence()};u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function armSilence(){clearTimeout(silenceTimer);silenceTimer=setTimeout(()=>{if(!live||turnBusy||speechSynthesis.speaking)return;if(++silenceCount>2){endCall('failed','No response after reminders');return}say('Are you still there?')},15000)}
+async function startCall(){if(live)return;const phone=$('phone').value.trim();if(!phone){toast('Enter customer phone number first.');return}if(!navigator.mediaDevices?.getUserMedia){toast('Microphone requires HTTPS or localhost.');return}try{const d=await post('/api/start',{phone,direction:$('dir').value});if(d.error)throw Error(d.error);callId=d.id;live=true;turnBusy=false;silenceCount=0;$('log').innerHTML='';renderTicket({});$('startBtn').disabled=true;$('endBtn').disabled=false;$('interruptBtn').disabled=false;$('phone').disabled=true;$('dir').disabled=true;$('typed').disabled=false;$('sendReply').disabled=false;setVisual('speaking','Connecting to Asha','Preparing your conversation');try{mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});if(window.MediaRecorder){mediaRecorder=new MediaRecorder(mediaStream);recorded=[];mediaRecorder.ondataavailable=e=>{if(e.data.size)recorded.push(e.data)};mediaRecorder.onstop=()=>{if(recorded.length)fetch('/api/audio/'+callId,{method:'POST',body:new Blob(recorded,{type:'audio/webm'})});mediaStream?.getTracks().forEach(t=>t.stop());mediaStream=null};mediaRecorder.start()}}catch(e){toast('Microphone unavailable. You can type replies.')}say(d.reply||'Hello, this is Asha from Dream Homes. How can I help you?');loadDashboard()}catch(e){toast('Could not start: '+e.message)}}
+async function handleCustomerText(text){if(!live||turnBusy||!text.trim())return;turnBusy=true;clearTimeout(silenceTimer);stopRecognition();addMessage('customer',text);setVisual('','Thinking...','Asha is preparing a response');try{const d=await post('/api/turn',{id:callId,text,lang:$('lang').value});renderTicket(d.record,d.result);if(d.lang&&d.lang!==$('lang').value)$('lang').value=d.lang;turnBusy=false;if(d.end){say(d.reply||'Thank you for your time.',()=>endCall('completed',null,true));return}say(d.reply||'Could you tell me a little more?');loadDashboard()}catch(e){turnBusy=false;say('Sorry, I had a connection issue. Could you please repeat that?');toast(e.message)}}
+function sendTyped(){const i=$('typed'),t=i.value.trim();if(!t||!live)return;i.value='';speechSynthesis.cancel();ttsToken++;handleCustomerText(t)}
+function interrupt(){if(!live)return;speechSynthesis.cancel();ttsToken++;stopRecognition();setVisual('listening','Your turn to speak','Asha has paused. You can speak now.');startRecognition()}
+async function endCall(status='completed',failure=null,keepVoice=false){if(!live)return;live=false;clearTimeout(silenceTimer);stopRecognition();ttsToken++;if(!keepVoice)speechSynthesis.cancel();if(mediaRecorder&&mediaRecorder.state!=='inactive')mediaRecorder.stop();else mediaStream?.getTracks().forEach(t=>t.stop());try{await post('/api/end',{id:callId,status,failure})}catch(e){}setVisual('','Conversation ended',failure||'Call saved to dashboard');$('startBtn').disabled=false;$('endBtn').disabled=true;$('interruptBtn').disabled=true;$('phone').disabled=false;$('dir').disabled=false;$('typed').disabled=true;$('sendReply').disabled=true;$('micStatus').value='Disconnected';loadDashboard();toast(status==='completed'?'Conversation saved.':'Call ended.')}
+$('typed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendTyped()}});
+$('lang').addEventListener('change',()=>{if(live&&!speechSynthesis.speaking){stopRecognition();startRecognition()}});
+function showTab(tab){const liveTab=tab==='live';$('liveView').hidden=!liveTab;$('dashView').hidden=liveTab;$('liveTab').classList.toggle('active',liveTab);$('dashTab').classList.toggle('active',!liveTab);if(!liveTab)loadDashboard()}
+async function loadDashboard(){try{const calls=await fetch('/api/calls').then(r=>{if(!r.ok)throw Error();return r.json()});const count=f=>calls.filter(f).length;const avg=Math.round(calls.reduce((s,c)=>s+(Number(c.duration)||0),0)/(calls.length||1));$('stats').innerHTML=[['Total conversations',calls.length],['Completed',count(c=>c.status==='completed')],['Hot leads',count(c=>(c.result||'').startsWith('Hot'))],['Avg. duration',avg+' sec']].map(([l,v])=>'<div class="stat"><span>'+l+'</span><strong>'+v+'</strong></div>').join('');const filter=$('filter').value;const filtered=calls.filter(c=>{const k=c.status==='failed'?'Failed':((c.result||'Cold').split(' ')[0]);return filter==='all'||filter===k});$('board').innerHTML=filtered.length?filtered.map(c=>{let d={},tr=[];try{d=JSON.parse(c.data||'{}')}catch(e){}try{tr=JSON.parse(c.transcript||'[]')}catch(e){}const k=c.status==='failed'?'Failed':((c.result||'Cold').split(' ')[0]);const transcript=tr.map(([r,t])=>(r==='agent'?'ASHA':'CUSTOMER')+': '+t).join('\n');return '<article class="lead-card"><div class="lead-head"><div><h3>'+esc(d.name||'New enquiry')+'</h3><div class="muted">'+esc(c.phone||'')+' · '+esc(c.direction||'')+' · '+Math.round(c.duration||0)+' sec</div></div><span class="tag '+k.toLowerCase()+'">'+k+'</span></div><div class="meta"><div><span>Property</span><b>'+esc(d.requirement||'Not captured')+'</b></div><div><span>Budget</span><b>'+(d.budget?'₹'+Number(d.budget).toLocaleString('en-IN'):'Not captured')+'</b></div><div><span>Interest</span><b>'+esc(d.interest||'Not captured')+'</b></div><div><span>Callback</span><b>'+esc(d.callback_time||'Not set')+'</b></div></div><details><summary>View conversation transcript</summary><div class="transcript">'+esc(transcript)+(c.failure?'\n\nIssue: '+esc(c.failure):'')+(c.summary?'\n\n'+esc(c.summary):'')+'</div></details></article>'}).join(''):'<div class="empty-board">No conversations found yet.</div>'}catch(e){$('board').innerHTML='<div class="empty-board">Could not load dashboard. Check the server.</div>'}}
+async function checkWhatsApp(){try{const d=await fetch('/api/whatsapp/status').then(r=>r.json());$('waStatus').textContent=d.configured?'● Twilio WhatsApp credentials configured':'● WhatsApp is not configured. Check your .env file.';if(!d.public_base_url_configured)$('waStatus').textContent+=' · Public webhook URL is not configured.'}catch(e){$('waStatus').textContent='Could not check WhatsApp status.'}}
+function addConversationBubble(who,message){const chat=$('waChat'),welcome=$('waWelcome');if(welcome)welcome.remove();const b=document.createElement('div');b.className='wa-bubble '+(who==='agent'?'out':'in');const body=document.createElement('span');body.textContent=message;const time=document.createElement('small');time.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});b.append(body,time);chat.appendChild(b);chat.scrollTop=chat.scrollHeight}
+function quickWhatsApp(message){$('waMessage').value=message;$('waMessage').focus()}
+function addWhatsAppBubble(message){const chat=$('waChat'),welcome=$('waWelcome');if(welcome)welcome.remove();const b=document.createElement('div');b.className='wa-bubble out';const body=document.createElement('span');body.textContent=message;const time=document.createElement('small');time.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' ✓';b.append(body,time);chat.appendChild(b);chat.scrollTop=chat.scrollHeight}
+async function sendWhatsApp(){const phone=$('waPhone').value.trim(),message=$('waMessage').value.trim();if(!phone||!message){toast('Enter WhatsApp number and message.');return}const btn=document.querySelector('.wa-send');btn.disabled=true;try{await post('/api/whatsapp/send',{phone,message});addWhatsAppBubble(message);toast('WhatsApp message sent.');$('waMessage').value=''}catch(e){toast('WhatsApp error: '+e.message)}finally{btn.disabled=false}}
+$('waMessage').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendWhatsApp()}});
+renderTicket({});loadDashboard();checkWhatsApp();
+window.addEventListener('beforeunload',()=>{if(live){speechSynthesis.cancel();stopRecognition()}});
+</script>
+</body>
+</html>
